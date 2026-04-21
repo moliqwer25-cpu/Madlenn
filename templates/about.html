@@ -1,0 +1,559 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Біз туралы - MADLEN</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        /* РЕЖИМДЕР ЖӘНЕ АЙНЫМАЛЫЛАР */
+        :root {
+            --primary-pink: #ff4d8d;
+            --dark-bg: #1a1a1a;
+            
+            /* Жарық режим */
+            --bg-color: #ffffff;
+            --header-bg: #ffffff;
+            --text-main: #333;
+            --light-gray: #f9f9f9;
+            --card-bg: #ffffff;
+            --modal-bg: #222;
+        }
+
+        [data-theme="dark"] {
+            /* Қараңғы режим */
+            --bg-color: #0f172a;
+            --header-bg: #0f172a;
+            --text-main: #f1f5f9;
+            --light-gray: #1e293b;
+            --card-bg: #1e293b;
+            --modal-bg: #1e293b;
+        }
+
+        body, html {
+            margin: 0; padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            line-height: 1.6;
+            transition: background-color 0.4s, color 0.4s;
+        }
+
+        /* НАВИГАЦИЯ */
+        header {
+            display: flex; justify-content: space-between; align-items: center;
+            padding: 15px 80px; background: var(--header-bg);
+            position: sticky; top: 0; z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+            transition: background 0.4s;
+        }
+
+        .logo {
+            color: var(--primary-pink); font-weight: bold; font-size: 26px;
+            text-decoration: none; display: flex; align-items: center; gap: 10px;
+        }
+
+        nav { display: flex; gap: 25px; align-items: center; }
+        nav a { text-decoration: none; color: var(--text-main); font-weight: 500; transition: 0.3s; }
+        nav a:hover { color: var(--primary-pink); }
+
+        #theme-toggle {
+            background: none; border: none; cursor: pointer;
+            color: var(--text-main); font-size: 20px;
+        }
+
+        /* ABOUT HERO SECTION */
+        .about-hero {
+            height: 50vh;
+            background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)), 
+                        url('https://images.unsplash.com/photo-1556910103-1c02745aae4d?q=80&w=2070&auto=format&fit=crop');
+            background-size: cover; background-position: center;
+            display: flex; flex-direction: column; justify-content: center; align-items: center;
+            color: white; text-align: center;
+        }
+        .about-hero h1 { font-size: 48px; margin: 0; }
+
+        /* МАЗМҰН СЕКЦИЯЛАРЫ */
+        .container { max-width: 1100px; margin: 0 auto; padding: 80px 20px; }
+        .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 50px; align-items: center; margin-bottom: 80px; }
+        .about-text h2 { color: var(--primary-pink); font-size: 32px; margin-bottom: 20px; }
+        .about-image img { width: 100%; border-radius: 20px; box-shadow: 0 10px 30px rgba(0,0,0,0.1); }
+
+        /* ЕРЕКШЕЛІКТЕР (STATS) */
+        .stats-bg { background: var(--light-gray); padding: 80px 0; transition: background 0.4s; }
+        .stats-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 30px; text-align: center; }
+        .stat-item i { font-size: 40px; color: var(--primary-pink); margin-bottom: 15px; }
+        .stat-item h3 { font-size: 36px; margin: 10px 0; color: var(--text-main); }
+
+        /* ТЕСТ/ЖЕҢІЛДІК БӨЛІМІ */
+        .promo-section {
+            background: var(--dark-bg); color: white; padding: 60px;
+            border-radius: 30px; text-align: center; margin: 80px 0;
+        }
+        .promo-btn {
+            display: inline-block; background: var(--primary-pink); color: white;
+            padding: 15px 40px; border-radius: 30px; text-decoration: none;
+            font-weight: bold; margin-top: 20px; transition: 0.3s;
+        }
+
+        /* КВИЗ МОДАЛЬ */
+        #quiz-modal-content {
+            background: var(--modal-bg); padding: 40px; border-radius: 20px;
+            width: 90%; max-width: 500px; position: relative; text-align: center;
+            color: var(--text-main); border: 1px solid var(--primary-pink);
+        }
+
+        /* ФУТЕР - Сол қалпында қалады */
+        footer {
+            background: var(--dark-bg); /* Тұрақты #1a1a1a түсі */
+            color: #ccc;
+            padding: 80px 80px 30px;
+            margin-top: 100px;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 50px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .footer-section h3 {
+            color: var(--primary-pink);
+            margin-bottom: 25px;
+            font-size: 22px;
+        }
+
+        .footer-section p {
+            line-height: 1.8;
+            font-size: 15px;
+        }
+
+        .footer-links {
+            list-style: none;
+            padding: 0;
+        }
+
+        .footer-links li {
+            margin-bottom: 15px;
+        }
+
+        .footer-links a {
+            color: #ccc;
+            text-decoration: none;
+            transition: 0.3s;
+        }
+
+        .footer-links a:hover {
+            color: var(--primary-pink);
+            padding-left: 10px;
+        }
+
+        .socials {
+            display: flex;
+            gap: 15px;
+            margin-top: 25px;
+        }
+
+        .socials a {
+            width: 40px;
+            height: 40px;
+            background: #333;
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-decoration: none;
+            transition: 0.3s;
+        }
+
+        .socials a:hover {
+            background: var(--primary-pink);
+            transform: rotate(360deg);
+        }
+
+        .footer-bottom {
+            text-align: center;
+            margin-top: 60px;
+            padding-top: 25px;
+            border-top: 1px solid #333;
+            font-size: 14px;
+            opacity: 0.6;
+        }
+
+        /* Хабарламалар контейнері */
+        #chat-messages {
+            display: flex;
+            flex-direction: column;
+            padding: 15px;
+            gap: 10px;
+        }
+
+        /* Хабарлама жолдары */
+        .msg-row {
+            display: flex;
+            width: 100%;
+            margin-bottom: 5px;
+        }
+
+        /* Пайдаланушы жолы (оңға ығыстыру) */
+        .user-row {
+            justify-content: flex-end;
+        }
+
+        /* Бот жолы (солға ығыстыру) */
+        .bot-row {
+            justify-content: flex-start;
+        }
+
+        /* Хабарлама көпіршіктері (bubbles) */
+        .msg-bubble {
+            max-width: 80%;
+            padding: 10px 15px;
+            font-size: 14px;
+            line-height: 1.4;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+
+        /* ПАЙДАЛАНУШЫ СТИЛІ (Қызғылт, оң жақ) */
+        .user-msg {
+            background: var(--primary-pink);
+            color: white;
+            border-radius: 18px 18px 0 18px;
+        }
+
+        /* БОТ СТИЛІ (Dark mode-қа бейімделген, сол жақ) */
+        .bot-msg {
+            background: var(--light-gray); /* Dark mode-та автоматты түрде өзгереді */
+            color: var(--text-main);       /* Dark mode-та ақ болады */
+            border-radius: 18px 18px 18px 0;
+            border: 1px solid rgba(0,0,0,0.05);
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <a href="/home/" class="logo"><i class="fa-solid fa-cake-candles"></i> MADLEN</a>
+        <nav>
+            <a href="/home/">Басты бет</a>
+            <a href="/about/">Біз туралы</a>
+            <a href="/catalog/">Каталог</a>
+            <a href="/orders/">Себет</a>
+            <a href="/contacts/">Байланыс</a>
+            <a href="/profile/">Профиль</a>
+            <a href="/logout/" style="color: red;">Шығу</a>
+            <button id="theme-toggle"><i class="fa-solid fa-moon"></i></button>
+        </nav>
+    </header>
+
+    <section class="about-hero">
+        <h1>Біздің тарихымыз</h1>
+        <p>Әрбір десерттің артында үлкен махаббат бар</p>
+    </section>
+
+    <div class="container">
+        <div class="about-grid">
+            <div class="about-text">
+                <h2>MADLEN қалай басталды?</h2>
+                <p>MADLEN кондитерлік үйі 2010 жылы кішкентай отбасылық шеберхана ретінде ашылды. Біздің басты мақсатымыз — тек табиғи өнімдерді қолдана отырып, нағыз үй дәмін сыйлайтын тәттілер жасау болды.</p>
+                <p>Бүгінде біз Алматыдағы ең танымал кондитерлік орындардың біріне айналдық, бірақ біздің ұстанымымыз өзгерген жоқ: сапа, тазалық және ерекше дәм.</p>
+            </div>
+            <div class="about-image">
+                <img src="https://images.unsplash.com/photo-1495147466023-ac5c588e2e94?q=80&w=1887&auto=format&fit=crop" alt="Кондитер">
+            </div>
+        </div>
+
+        <div class="promo-section">
+            <h2>Тәттілер туралы көбірек білгіңіз келе ме?</h2>
+            <p>Біздің эксклюзивті рецепттер жинағын жүктеп алыңыз немесе тесттен өтіп, жеңілдік алыңыз!</p>
+            <a href="/media/recipes.docx" class="promo-btn"><i class="fa-solid fa-download"></i> Рецепттерді жүктеу</a>
+            <br>
+            <button onclick="startQuiz()" class="promo-btn" style="background: white; color: var(--primary-pink); margin-top: 15px; border: none; cursor: pointer;">
+                Тесттен өту
+            </button>
+        </div>
+    </div>
+
+    <div id="quiz-modal" style="display:none; position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,0.85); z-index:2000; justify-content:center; align-items:center;">
+        <div id="quiz-modal-content">
+            <span onclick="closeQuiz()" style="position:absolute; top:20px; right:20px; cursor:pointer; font-size:24px;">&times;</span>
+            
+            <div id="quiz-container">
+                <h3 id="question-text">Сұрақ жүктелуде...</h3>
+                <div id="options-container" style="display:grid; gap:10px; margin:20px 0;"></div>
+                <div style="display:flex; justify-content:space-between; margin-top:20px;">
+                    <button id="prev-btn" onclick="prevQuestion()" style="background:#444; color:white; border:none; padding:10px 20px; border-radius:5px; cursor:pointer; display:none;">Артқа</button>
+                    <div id="progress-text" style="font-size:14px; color:#888;"></div>
+                </div>
+            </div>
+
+            <div id="result-container" style="display:none;">
+                <h2 id="result-title" style="color:#ff4d8d;"></h2>
+                <p id="result-desc"></p>
+                <button onclick="closeQuiz()" style="background:#ff4d8d; color:white; border:none; padding:10px 30px; border-radius:20px; cursor:pointer; margin-top:20px;">Жабу</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="stats-bg">
+        <div class="container" style="padding: 0 20px;">
+            <div class="stats-grid">
+                <div class="stat-item">
+                    <i class="fa-solid fa-utensils"></i>
+                    <h3>50+</h3>
+                    <p>Тәтті түрлері</p>
+                </div>
+                <div class="stat-item">
+                    <i class="fa-solid fa-users"></i>
+                    <h3>10,000+</h3>
+                    <p>Бақытты клиенттер</p>
+                </div>
+                <div class="stat-item">
+                    <i class="fa-solid fa-award"></i>
+                    <h3>14</h3>
+                    <p>Жыл тәжірибе</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <div class="footer-grid">
+            <div class="footer-section">
+                <h3>MADLEN</h3>
+                <p>Біз 2010 жылдан бері Алматы қаласының тұрғындарына ең тәтті сәттерді сыйлап келеміз. Тек табиғи өнімдер мен шексіз махаббат!</p>
+                <div class="socials">
+                    <a href="#"><i class="fa-brands fa-instagram"></i></a>
+                    <a href="#"><i class="fa-brands fa-facebook-f"></i></a>
+                    <a href="#"><i class="fa-brands fa-whatsapp"></i></a>
+                </div>
+            </div>
+            
+            <div class="footer-section">
+                <h3>Сілтемелер</h3>
+                <ul class="footer-links">
+                    <li><a href="/home/">Басты бет</a></li>
+                    <li><a href="/catalog/">Каталог</a></li>
+                    <li><a href="/about/">Біз туралы</a></li>
+                    <li><a href="/contacts/">Байланыс</a></li>
+                </ul>
+            </div>
+            
+            <div class="footer-section">
+                <h3>Байланыс</h3>
+                <p><i class="fa-solid fa-location-dot" style="margin-right:10px;"></i> Алматы қ., Абая 150</p>
+                <p><i class="fa-solid fa-phone" style="margin-right:10px;"></i> +7 777 123 45 67</p>
+                <p><i class="fa-solid fa-envelope" style="margin-right:10px;"></i> info@madlen.kz</p>
+            </div>
+        </div>
+        
+        <div class="footer-bottom">
+            &copy; 2026 MADLEN Кондитерлік үйі. Барлық құқықтар қорғалған.
+        </div>
+    </footer>
+
+    <div id="chat-widget-container">
+        <div id="chat-window" style="display: none; position: fixed; bottom: 100px; left: 30px; width: 350px; height: 450px; background: var(--card-bg); border: 2px solid var(--primary-pink); border-radius: 15px; flex-direction: column; box-shadow: 0 10px 25px rgba(0,0,0,0.2); z-index: 2000; overflow: hidden;">
+            <div style="background: var(--primary-pink); color: white; padding: 15px; display: flex; justify-content: space-between; align-items: center;">
+                <strong style="color: white;">MADLEN AI Көмекші</strong>
+                <i class="fa-solid fa-xmark" onclick="toggleChat()" style="cursor: pointer;"></i>
+            </div>
+            <div id="chat-messages" style="flex: 1; padding: 15px; overflow-y: auto; display: flex; flex-direction: column; gap: 10px; font-size: 14px; background: var(--bg-color);">
+                <div style="background: var(--light-gray); padding: 8px 12px; border-radius: 10px; align-self: flex-start; color: var(--text-main);">
+                    Сәлем! Мен MADLEN AI-мын. Сізге қандай тәтті таңдауға көмектесе аламын?
+                </div>
+            </div>
+            <div style="padding: 10px; border-top: 1px solid rgba(0,0,0,0.1); display: flex; gap: 5px; align-items: center; background: var(--card-bg);">
+                <button id="voice-btn" onclick="startVoiceRecognition()" style="background: none; border: none; color: var(--primary-pink); font-size: 18px; cursor: pointer;">
+                    <i class="fa-solid fa-microphone"></i>
+                </button>
+                <input type="text" id="chat-input" placeholder="Сұрақ қойыңыз..." style="flex: 1; border: 1px solid #ddd; border-radius: 20px; padding: 8px 15px; outline: none; background: var(--input-bg); color: var(--text-main);">
+                <button onclick="sendChatMessage()" style="background: var(--primary-pink); color: white; border: none; width: 35px; height: 35px; border-radius: 50%; cursor: pointer;">
+                    <i class="fa-solid fa-paper-plane"></i>
+                </button>
+            </div>
+        </div>
+        <div id="chat-button" onclick="toggleChat()" style="position: fixed; bottom: 30px; left: 30px; background: var(--primary-pink); color: white; width: 60px; height: 60px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 24px; cursor: pointer; box-shadow: 0 5px 15px rgba(0,0,0,0.3); z-index: 2000;">
+            <i class="fa-solid fa-robot"></i>
+        </div>
+    </div>
+
+    <script>
+        // ТЕМАНЫ БАСҚАРУ
+        const themeToggle = document.getElementById('theme-toggle');
+        
+        function applyTheme(theme) {
+            document.documentElement.setAttribute('data-theme', theme);
+            localStorage.setItem('theme', theme);
+            themeToggle.innerHTML = theme === 'dark' ? '<i class="fa-solid fa-sun"></i>' : '<i class="fa-solid fa-moon"></i>';
+        }
+
+        applyTheme(localStorage.getItem('theme') || 'light');
+
+        themeToggle.addEventListener('click', () => {
+            const current = document.documentElement.getAttribute('data-theme');
+            applyTheme(current === 'dark' ? 'light' : 'dark');
+        });
+
+        // КВИЗ ЛОГИКАСЫ
+        const questions = [
+            { q: "Мадлен десерті қай елдің асханасына жатады?", a: ["Франция", "Италия", "Түркия", "Қазақстан"], correct: 0 },
+            { q: "Торттың негізгі құрамына не кірмейді?", a: ["Ұн", "Жұмыртқа", "Тұз", "Ет"], correct: 3 },
+            { q: "Біздің кондитерлік үй қашан ашылды?", a: ["2005", "2010", "2020", "2015"], correct: 1 },
+            { q: "Чизкейктің негізгі ингредиенті не?", a: ["Сүт", "Сүзбе/Ірімшік", "Қаймақ", "Май"], correct: 1 },
+            { q: "Қай десерт 'көп қабатты' болып саналады?", a: ["Медовик", "Макарон", "Эклер", "Маффин"], correct: 0 },
+            { q: "Шоколад неден жасалады?", a: ["Бидай", "Какао бұршағы", "Жүгері", "Бадам"], correct: 1 },
+            { q: "Тирамису десертінің дәмі қандай болады?", a: ["Ащы", "Кофе дәмі", "Қышқыл", "Тұзды"], correct: 1 },
+            { q: "Кондитерлер қолданатын крем түрі?", a: ["Бетон", "Заварной", "Желім", "Су"], correct: 1 },
+            { q: "Біздің мекенжайымыз қай көшеде?", a: ["Достық", "Абая", "Төле би", "Әл-Фараби"], correct: 1 },
+            { q: "Ең танымал француз тәттісі?", a: ["Бауырсақ", "Макарон", "Пахлава", "Чак-чак"], correct: 1 }
+        ];
+
+        let currentIdx = 0;
+        let userAnswers = new Array(questions.length).fill(null);
+
+        function startQuiz() {
+            currentIdx = 0;
+            userAnswers.fill(null);
+            document.getElementById('quiz-modal').style.display = 'flex';
+            document.getElementById('quiz-container').style.display = 'block';
+            document.getElementById('result-container').style.display = 'none';
+            showQuestion();
+        }
+
+        function showQuestion() {
+            const q = questions[currentIdx];
+            document.getElementById('question-text').innerText = q.q;
+            document.getElementById('progress-text').innerText = `${currentIdx + 1} / ${questions.length}`;
+            document.getElementById('prev-btn').style.display = currentIdx > 0 ? 'block' : 'none';
+
+            const optContainer = document.getElementById('options-container');
+            optContainer.innerHTML = '';
+            
+            q.a.forEach((opt, i) => {
+                const btn = document.createElement('button');
+                btn.innerText = opt;
+                btn.style = `padding:12px; border:1px solid var(--primary-pink); border-radius:10px; cursor:pointer; background:#333; color:white; transition:0.3s;`;
+                btn.onclick = () => selectOption(i);
+                optContainer.appendChild(btn);
+            });
+        }
+
+        function selectOption(idx) {
+            userAnswers[currentIdx] = idx;
+            if (currentIdx < questions.length - 1) {
+                currentIdx++;
+                showQuestion();
+            } else {
+                finishQuiz();
+            }
+        }
+
+        function prevQuestion() {
+            if (currentIdx > 0) {
+                currentIdx--;
+                showQuestion();
+            }
+        }
+
+        function finishQuiz() {
+            let correctCount = 0;
+            userAnswers.forEach((ans, i) => {
+                if (ans === questions[i].correct) correctCount++;
+            });
+
+            document.getElementById('quiz-container').style.display = 'none';
+            const resCont = document.getElementById('result-container');
+            resCont.style.display = 'block';
+
+            const title = document.getElementById('result-title');
+            const desc = document.getElementById('result-desc');
+
+            if (correctCount === 10) {
+                title.innerText = "Құттықтаймыз! 10/10";
+                desc.innerText = "Сізге 10% жеңілдік берілді! Промокод: MADLEN10";
+            } else if (correctCount >= 5) {
+                title.innerText = `Жақсы нәтиже! ${correctCount}/10`;
+                desc.innerText = "Сізге 5% жеңілдік берілді! Промокод: SWEET5";
+            } else {
+                title.innerText = `Нәтиже: ${correctCount}/10`;
+                desc.innerText = "Өкінішке орай, жеңілдік алу үшін кемінде 5 дұрыс жауап керек. Қайта көріңіз!";
+            }
+        }
+
+        function closeQuiz() {
+            document.getElementById('quiz-modal').style.display = 'none';
+        }
+
+
+        // 1. Чатты ашу/жабу
+        function toggleChat() {
+            const win = document.getElementById('chat-window');
+            win.style.display = win.style.display === 'none' ? 'flex' : 'none';
+        }
+
+        // Дауыстық енгізу (Speech-to-Text)
+        function startVoiceRecognition() {
+            const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+            if (!SpeechRecognition) return alert("Браузеріңіз дауысты тануды қолдамайды.");
+            
+            const recognition = new SpeechRecognition();
+            recognition.lang = 'kk-KZ';
+            const btn = document.getElementById('voice-btn');
+
+            recognition.onstart = () => btn.style.color = "red";
+            recognition.onresult = (event) => document.getElementById('chat-input').value = event.results[0][0].transcript;
+            recognition.onend = () => {
+                btn.style.color = "var(--primary-pink)";
+                setTimeout(() => sendChatMessage(), 500); // Сөйлеп болған соң автоматты жіберу
+            };
+            recognition.start();
+        }
+
+        async function sendChatMessage() {
+            const input = document.getElementById('chat-input');
+            const msgContainer = document.getElementById('chat-messages');
+            const text = input.value.trim();
+            if (!text) return;
+
+            // 1. Пайдаланушы хабарламасы (ОҢ ЖАҚТА)
+            msgContainer.innerHTML += `
+                <div class="msg-row user-row">
+                    <div class="msg-bubble user-msg">${text}</div>
+                </div>
+            `;
+            input.value = '';
+            msgContainer.scrollTop = msgContainer.scrollHeight;
+
+            try {
+                const response = await fetch('/api/chat/', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json', 'X-CSRFToken': '{{ csrf_token }}' },
+                    body: JSON.stringify({ message: text })
+                });
+                const data = await response.json();
+
+                // 2. Бот жауабы (СОЛ ЖАҚТА)
+                setTimeout(() => {
+                    msgContainer.innerHTML += `
+                        <div class="msg-row bot-row">
+                            <div class="msg-bubble bot-msg">${data.reply}</div>
+                        </div>
+                    `;
+                    msgContainer.scrollTop = msgContainer.scrollHeight;
+                }, 400);
+
+            } catch (e) { console.error(e); }
+        }
+
+        // Enter басу арқылы жіберу
+        document.getElementById('chat-input').addEventListener('keypress', (e) => {
+            if (e.key === 'Enter') sendChatMessage();
+        });
+    </script>
+
+</body>
+</html>

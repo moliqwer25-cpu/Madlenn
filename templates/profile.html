@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Жеке профиль - MADLEN</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        /* РЕЖИМДЕР ЖӘНЕ АЙНЫМАЛЫЛАР */
+        :root {
+            --primary-pink: #ff4d8d;
+            --dark-bg: #1a1a1a;
+            --bg-color: #f4f7f6;
+            --header-bg: #ffffff;
+            --text-main: #333333;
+            --text-muted: #999999;
+            --card-bg: #ffffff;
+            --input-bg: #ffffff;
+            --input-border: #ff4d8d;
+            --btn-edit-bg: #eeeeee;
+            --light-gray: #f9f9f9;
+        }
+
+        [data-theme="dark"] {
+            --bg-color: #0f172a;
+            --header-bg: #0f172a;
+            --text-main: #f1f5f9;
+            --text-muted: #94a3b8;
+            --card-bg: #1e293b;
+            --input-bg: #0f172a;
+            --input-border: #334155;
+            --btn-edit-bg: #334155;
+            --light-gray: #1e293b;
+        }
+
+        body, html { 
+            margin: 0; padding: 0; 
+            font-family: 'Segoe UI', sans-serif; 
+            background-color: var(--bg-color); 
+            color: var(--text-main);
+            transition: background-color 0.4s, color 0.4s;
+        }
+
+        /* НАВИГАЦИЯ */
+        header {
+            display: flex; justify-content: space-between; align-items: center;
+            padding: 15px 80px; background: var(--header-bg);
+            position: sticky; top: 0; z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+            transition: background 0.4s;
+        }
+
+        .logo { color: var(--primary-pink); font-weight: bold; font-size: 26px; text-decoration: none; display: flex; align-items: center; gap: 10px; }
+        nav { display: flex; gap: 25px; align-items: center; }
+        nav a { text-decoration: none; color: var(--text-main); font-weight: 500; transition: 0.3s; }
+        nav a:hover { color: var(--primary-pink); }
+        #theme-toggle { background: none; border: none; cursor: pointer; color: var(--text-main); font-size: 20px; }
+
+        /* ПРОФИЛЬ КАРТАСЫ */
+        .container { max-width: 900px; margin: 50px auto; padding: 0 20px; }
+        .profile-card { 
+            background-color: var(--card-bg); border-radius: 20px; overflow: hidden; 
+            box-shadow: 0 10px 30px rgba(0,0,0,0.05); display: grid; grid-template-columns: 1fr 2fr;
+            transition: background-color 0.4s;
+        }
+
+        .profile-sidebar { background: var(--primary-pink); padding: 40px; color: white; text-align: center; display: flex; flex-direction: column; align-items: center; justify-content: center; }
+        .avatar-wrapper { width: 150px; height: 150px; border-radius: 50%; background: white; padding: 5px; margin-bottom: 20px; overflow: hidden; position: relative; }
+        .avatar-wrapper img { width: 100%; height: 100%; object-fit: cover; border-radius: 50%; }
+
+        .profile-main { padding: 40px; }
+        .info-group { margin-bottom: 20px; }
+        .info-label { font-size: 12px; color: var(--text-muted); text-transform: uppercase; margin-bottom: 5px; }
+        .info-value { font-size: 18px; color: var(--text-main); font-weight: 500; }
+
+        .edit-input { width: 100%; padding: 8px; border: 1px solid var(--input-border); border-radius: 5px; font-size: 16px; outline: none; background-color: var(--input-bg); color: var(--text-main); box-sizing: border-box; }
+        
+        .action-buttons { display: flex; gap: 15px; margin-top: 30px; }
+        .btn { padding: 12px 25px; border-radius: 10px; font-weight: bold; cursor: pointer; transition: 0.3s; border: none; font-size: 14px; display: flex; align-items: center; gap: 8px; text-decoration: none; }
+        .btn-edit { background: var(--btn-edit-bg); color: var(--text-main); }
+        .btn-save { background: #27ae60; color: white; }
+        .btn-admin { background: #333; color: white; }
+
+        /* ФУТЕР - Сол қалпында қалады */
+        footer {
+            background: var(--dark-bg); /* Тұрақты #1a1a1a түсі */
+            color: #ccc;
+            padding: 80px 80px 30px;
+            margin-top: 100px;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 50px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .footer-section h3 {
+            color: var(--primary-pink);
+            margin-bottom: 25px;
+            font-size: 22px;
+        }
+
+        .footer-section p {
+            line-height: 1.8;
+            font-size: 15px;
+        }
+
+        .footer-links {
+            list-style: none;
+            padding: 0;
+        }
+
+        .footer-links li {
+            margin-bottom: 15px;
+        }
+
+        .footer-links a {
+            color: #ccc;
+            text-decoration: none;
+            transition: 0.3s;
+        }
+
+        .footer-links a:hover {
+            color: var(--primary-pink);
+            padding-left: 10px;
+        }
+
+        .socials {
+            display: flex;
+            gap: 15px;
+            margin-top: 25px;
+        }
+
+        .socials a {
+            width: 40px;
+            height: 40px;
+            background: #333;
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-decoration: none;
+            transition: 0.3s;
+        }
+
+        .socials a:hover {
+            background: var(--primary-pink);
+            transform: rotate(360deg);
+        }
+
+        .footer-bottom {
+            text-align: center;
+            margin-top: 60px;
+            padding-top: 25px;
+            border-top: 1px solid #333;
+            font-size: 14px;
+            opacity: 0.6;
+        }
+
+        /* ЧАТ КӨПІРШІКТЕРІ */
+        #chat-messages { display: flex; flex-direction: column; padding: 15px; gap: 10px; }
+        .msg-row { display: flex; width: 100%; margin-bottom: 5px; }
+        .user-row { justify-content: flex-end; }
+        .bot-row { justify-content: flex-start; }
+        .msg-bubble { max-width: 80%; padding: 10px 15px; font-size: 14px; line-height: 1.4; border-radius: 18px; box-shadow: 0 2px 5px rgba(0,0,0,0.1); }
+        .user-msg { background: var(--primary-pink); color: white; border-bottom-right-radius: 0; }
+        .bot-msg { background: var(--light-gray); color: var(--text-main); border-bottom-left-radius: 0; border: 1px solid rgba(0,0,0,0.05); }
+    </style>
+</head>
+<body>
+
+    <header>
+        <a href="/home/" class="logo"><i class="fa-solid fa-cake-candles"></i> MADLEN</a>
+        <nav>
+            <a href="/home/">Басты бет</a>
+            <a href="/about/">Біз туралы</a>
+            <a href="/catalog/">Каталог</a>
+            <a href="/orders/">Себет</a>
+            <a href="/contacts/">Байланыс</a>
+            <a href="/profile/">Профиль</a>
+            <a href="/logout/" style="color: red;">Шығу</a>
+            <button id="theme-toggle"><i class="fa-solid fa-moon"></i></button>
+        </nav>
+    </header>
+
+    <div class="container">
+        <div class="profile-card">
+            <div class="profile-sidebar">
+                <div class="avatar-wrapper" onclick="document.getElementById('edit-avatar').click()" style="cursor: pointer;">
+                    {% if profile.avatar %}
+                        <img src="{{ profile.avatar.url }}" alt="Avatar" id="profile-img-display">
+                    {% else %}
+                        <img src="https://cdn-icons-png.flaticon.com/512/149/149071.png" alt="Default Avatar" id="profile-img-display">
+                    {% endif %}
+                    
+                    <label id="avatar-label" style="display: none; position: absolute; bottom: 0; left: 0; width: 100%; background: rgba(0,0,0,0.6); color: white; padding: 8px 0; font-size: 10px;">
+                        <i class="fa-solid fa-camera"></i> Өзгерту
+                    </label>
+                    <input type="file" id="edit-avatar" accept="image/*" style="display: none;" onchange="previewImage(this)">
+                </div>
+                <h2 id="sidebar-name">{{ user.first_name }} {{ user.last_name }}</h2>
+                <p>@{{ user.username }}</p>
+            </div>
+
+            <div class="profile-main">
+                <h3>Жеке мәліметтер</h3>
+                
+                <div class="info-group">
+                    <div class="info-label">Аты</div>
+                    <div class="info-value" id="val-first_name">{{ user.first_name|default:"Енгізілмеген" }}</div>
+                    <input type="text" id="edit-first_name" class="edit-input" value="{{ user.first_name }}" style="display:none;">
+                </div>
+
+                <div class="info-group">
+                    <div class="info-label">Тегі</div>
+                    <div class="info-value" id="val-last_name">{{ user.last_name|default:"Енгізілмеген" }}</div>
+                    <input type="text" id="edit-last_name" class="edit-input" value="{{ user.last_name }}" style="display:none;">
+                </div>
+
+                <div class="info-group">
+                    <div class="info-label">Email</div>
+                    <div class="info-value" id="val-email">{{ user.email }}</div>
+                    <input type="email" id="edit-email" class="edit-input" value="{{ user.email }}" style="display:none;">
+                </div>
+
+                <div class="info-group">
+                    <div class="info-label">Телефон</div>
+                    <div class="info-value" id="val-phone">{{ profile.phone|default:"Жоқ" }}</div>
+                    <input type="text" id="edit-phone" class="edit-input" value="{{ profile.phone }}" style="display:none;">
+                </div>
+
+                <div class="action-buttons">
+                    <button id="btn-edit-mode" class="btn btn-edit" onclick="toggleEdit(true)">
+                        <i class="fa-solid fa-user-pen"></i> Өңдеу
+                    </button>
+                    <button id="btn-save" class="btn btn-save" onclick="saveProfile()" style="display:none;">
+                        <i class="fa-solid fa-check"></i> Сақтау
+                    </button>
+                    {% if user.is_staff %}
+                    <a href="/admin/" class="btn btn-admin">
+                        <i class="fa-solid fa-lock"></i> Админ панель
+                    </a>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <div class="footer-grid">
+            <div class="footer-section">
+                <h3>MADLEN</h3>
+                <p>Біз 2010 жылдан бері Алматы қаласының тұрғындарына ең тәтті сәттерді сыйлап келеміз. Тек табиғи өнімдер мен шексіз махаббат!</p>
+                <div class="socials">
+                    <a href="#"><i class="fa-brands fa-instagram"></i></a>
+                    <a href="#"><i class="fa-brands fa-facebook-f"></i></a>
+                    <a href="#"><i class="fa-brands fa-whatsapp"></i></a>
+                </div>
+            </div>
+            
+            <div class="footer-section">
+                <h3>Сілтемелер</h3>
+                <ul class="footer-links">
+                    <li><a href="/home/">Басты бет</a></li>
+                    <li><a href="/catalog/">Каталог</a></li>
+                    <li><a href="/about/">Біз туралы</a></li>
+                    <li><a href="/contacts/">Байланыс</a></li>
+                </ul>
+            </div>
+            
+            <div class="footer-section">
+                <h3>Байланыс</h3>
+                <p><i class="fa-solid fa-location-dot" style="margin-right:10px;"></i> Алматы қ., Абая 150</p>
+                <p><i class="fa-solid fa-phone" style="margin-right:10px;"></i> +7 777 123 45 67</p>
+                <p><i class="fa-solid fa-envelope" style="margin-right:10px;"></i> info@madlen.kz</p>
+            </div>
+        </div>
+        
+        <div class="footer-bottom">
+            &copy; 2026 MADLEN Кондитерлік үйі. Барлық құқықтар қорғалған.
+        </div>
+    </footer>
+
+    <script>
+        // ТЕМАНЫ БАСҚАРУ
+        const themeToggle = document.getElementById('theme-toggle');
+        function applyTheme(theme) {
+            document.documentElement.setAttribute('data-theme', theme);
+            localStorage.setItem('theme', theme);
+            themeToggle.innerHTML = theme === 'dark' ? '<i class="fa-solid fa-sun"></i>' : '<i class="fa-solid fa-moon"></i>';
+        }
+        applyTheme(localStorage.getItem('theme') || 'light');
+        themeToggle.addEventListener('click', () => {
+            const current = document.documentElement.getAttribute('data-theme');
+            applyTheme(current === 'dark' ? 'light' : 'dark');
+        });
+
+        // ӨҢДЕУ ЛОГИКАСЫ
+        function toggleEdit(isEdit) {
+            const fields = ['first_name', 'last_name', 'email', 'phone'];
+            fields.forEach(f => {
+                document.getElementById(`val-${f}`).style.display = isEdit ? 'none' : 'block';
+                document.getElementById(`edit-${f}`).style.display = isEdit ? 'block' : 'none';
+            });
+            document.getElementById('avatar-label').style.display = isEdit ? 'block' : 'none';
+            document.getElementById('btn-edit-mode').style.display = isEdit ? 'none' : 'flex';
+            document.getElementById('btn-save').style.display = isEdit ? 'flex' : 'none';
+        }
+
+        async function saveProfile() {
+            const formData = new FormData();
+            formData.append('first_name', document.getElementById('edit-first_name').value);
+            formData.append('last_name', document.getElementById('edit-last_name').value);
+            formData.append('email', document.getElementById('edit-email').value);
+            formData.append('phone', document.getElementById('edit-phone').value);
+            if (document.getElementById('edit-avatar').files[0]) {
+                formData.append('avatar', document.getElementById('edit-avatar').files[0]);
+            }
+
+            try {
+                const response = await fetch('/api/update-profile/', {
+                    method: 'POST',
+                    headers: { 'X-CSRFToken': '{{ csrf_token }}' },
+                    body: formData
+                });
+                if (response.ok) { location.reload(); } else { alert("Сақтау кезінде қате шықты"); }
+            } catch (e) { alert("Сервермен байланыс жоқ"); }
+        }
+
+        function previewImage(input) {
+            if (input.files && input.files[0]) {
+                const reader = new FileReader();
+                reader.onload = (e) => document.getElementById('profile-img-display').src = e.target.result;
+                reader.readAsDataURL(input.files[0]);
+            }
+        }
+    </script>
+</body>
+</html>

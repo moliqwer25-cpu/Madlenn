@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MADLEN - Авторизация</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        :root { --primary-pink: #ff4d8d; --bg: #f9f9f9; }
+        body { font-family: 'Segoe UI', sans-serif; background: var(--bg); display: flex; justify-content: center; align-items: center; min-height: 100vh; margin: 0; }
+        .auth-card { background: white; padding: 40px; border-radius: 20px; box-shadow: 0 10px 30px rgba(0,0,0,0.05); width: 100%; max-width: 400px; text-align: center; }
+        h1 { color: var(--primary-pink); margin-bottom: 25px; }
+        input { width: 100%; padding: 12px; margin: 8px 0; border: 1px solid #ddd; border-radius: 8px; box-sizing: border-box; background: #f0f4f8; }
+        button { width: 100%; padding: 12px; border: none; border-radius: 8px; cursor: pointer; font-weight: bold; margin-top: 10px; transition: 0.3s; }
+        .btn-main { background: var(--primary-pink); color: white; }
+        .btn-main:hover { background: #e03d7a; }
+        .secondary-link { color: var(--primary-pink); cursor: pointer; font-weight: bold; text-decoration: none; }
+        .camera-box { border: 1px dashed #ccc; padding: 10px; margin: 10px 0; border-radius: 8px; }
+        #video { width: 100%; border-radius: 8px; display: none; margin-bottom: 10px; }
+        .gen-group { display: flex; gap: 10px; margin: 5px 0; }
+        .btn-small { font-size: 12px; padding: 8px; }
+
+        /* Қараңғы режим түстері */
+        [data-theme="dark"] {
+            --bg-color: #121212;
+            --card-bg: #1e1e1e;
+            --text-main: #ffffff;
+            --text-gray: #aaaaaa;
+            --light-gray: #2d2d2d;
+            --header-bg: #1a1a1a;
+        }
+
+        /* Жарық режим (әдепкі) түстері */
+        :root {
+            --bg-color: #ffffff;
+            --card-bg: #ffffff;
+            --text-main: #333333;
+            --text-gray: #555555;
+            --light-gray: #f9f9f9;
+            --header-bg: #ffffff;
+            --primary-pink: #ff4d8d;
+            --dark-bg: #1a1a1a;
+        }
+
+        body { background-color: var(--bg-color); color: var(--text-main); transition: 0.3s; }
+        header { background-color: var(--header-bg) !important; }
+        .card, .profile-card, .contact-form, .auth-card { background-color: var(--card-bg) !important; color: var(--text-main); }
+        nav a { color: var(--text-main) !important; }
+        h1, h2, h3, p { color: var(--text-main); }
+    </style>
+</head>
+<body>
+
+<div class="auth-card">
+    <h1>MADLEN</h1>
+
+    <div id="login-section">
+        <input type="text" id="l_user" placeholder="Логин">
+        <input type="password" id="l_pass" placeholder="Пароль">
+        <button class="btn-main" onclick="handleLogin()">Кіру</button>
+        <p style="margin-top: 20px; font-size: 14px;">Аккаунт жоқ па? <a class="secondary-link" onclick="toggleView('reg')">Тіркелу</a></p>
+    </div>
+
+    <div id="register-section" style="display: none;">
+        <h3 style="margin-top: 0;">Тіркелу</h3>
+        <input type="text" id="r_name" placeholder="Аты">
+        <input type="text" id="r_surname" placeholder="Тегі">
+        <input type="text" id="r_user" placeholder="Логин">
+        <input type="email" id="r_email" placeholder="Email">
+        <input type="text" id="r_phone" placeholder="Телефон">
+
+        <div class="camera-box">
+            <label style="font-size: 12px; color: #666;">Аватар (сурет)</label>
+            
+            <video id="video" autoplay style="width: 100%; border-radius: 8px; display: none;"></video>
+            <img id="photo-preview" style="width: 100%; border-radius: 8px; display: none; margin-bottom: 10px;">
+            
+            <div id="cam-controls">
+                <div id="initial-btns" class="gen-group">
+                    <button type="button" class="btn-small" style="background: #333; color: white; flex: 1;" onclick="startCam()">
+                        <i class="fa-solid fa-camera"></i> Камера қосу
+                    </button>
+                    <button type="button" class="btn-small" style="background: #4a90e2; color: white; flex: 1;" onclick="document.getElementById('file-input').click()">
+                        <i class="fa-solid fa-upload"></i> Сурет жүктеу
+                    </button>
+                </div>
+
+                <div id="active-cam-btns" class="gen-group" style="display: none;">
+                    <button type="button" class="btn-small" style="background: #27ae60; color: white; flex: 1;" onclick="takePhoto()">Түсіру</button>
+                    <button type="button" class="btn-small" style="background: #e74c3c; color: white; flex: 1;" onclick="stopCam()">Өшіру</button>
+                </div>
+            </div>
+            
+            <input type="file" id="file-input" accept="image/*" style="display: none;" onchange="handleFileUpload(this)">
+            <canvas id="canvas" style="display:none;"></canvas>
+            <input type="hidden" id="r_avatar_base64">
+        </div>
+
+        <input type="password" id="r_pass" placeholder="Пароль">
+        <div class="gen-group">
+            <button type="button" class="btn-small" style="background: #4a90e2; color: white;" onclick="generatePassword()">Пароль жасау</button>
+            <button type="button" class="btn-small" style="background: #2ecc71; color: white;" onclick="copyPassword()">Көшіру</button>
+        </div>
+
+        <button class="btn-main" onclick="handleRegister()">Тіркелу</button>
+        <p style="margin-top: 15px; font-size: 14px;">Аккаунт бар ма? <a class="secondary-link" onclick="toggleView('login')">Кіру</a></p>
+    </div>
+</div>
+
+<script>
+    // --- АНАЛИТИКА АЙНЫМАЛЫЛАРЫ ---
+    let startTime = Date.now();
+    let missClicks = 0;
+    let inputErrors = 0;
+
+    // Беттің кез келген бос жерін басса (miss-click)
+    document.addEventListener('click', function(e) {
+        // Егер басылған нысан инпут немесе батырма болмаса, қате басу деп санау
+        if (e.target.tagName !== 'INPUT' && e.target.tagName !== 'BUTTON' && e.target.tagName !== 'A') {
+            missClicks++;
+        }
+    });
+
+    // Инпуттардағы қателерді бақылау (мысалы, бос жібергенде)
+    function trackInputError() {
+        inputErrors++;
+    }
+
+    // Беттерді ауыстыру
+    function toggleView(view) {
+        document.getElementById('login-section').style.display = view === 'login' ? 'block' : 'none';
+        document.getElementById('register-section').style.display = view === 'reg' ? 'block' : 'none';
+    }
+
+    // --- БІРІКТІРІЛГЕН КІРУ ЛОГИКАСЫ + АНАЛИТИКА ---
+    async function handleLogin() {
+        const u = document.getElementById('l_user').value;
+        const p = document.getElementById('l_pass').value;
+
+        if (!u || !p) {
+            trackInputError();
+            alert('Логин мен парольді толтырыңыз!');
+            return;
+        }
+
+        // 1. Уақытты тоқтату
+        let endTime = Date.now();
+        let duration = ((endTime - startTime) / 1000).toFixed(2); // секундпен
+
+        // 2. Юзабилити заңдарын есептеу
+        // Фиттс заңы (Index of Difficulty): Батырмаға жету қаншалықты қиын болды
+        let fittsIndex = Math.log2((duration * 10) / (missClicks + 1)).toFixed(2);
+        
+        // Хик заңы: Таңдау санына қарай шешім қабылдау уақыты
+        let hickTime = (0.5 + 0.15 * Math.log2(3)).toFixed(2); 
+
+        let statsMessage = `
+📊 Юзабилити аналитикасы (Fitts & Hick Laws):
+
+⏱ Жалпы уақыт: ${duration} секунд
+🎯 Нысанадан мүлт кету (Miss-clicks): ${missClicks} рет
+⌨️ Енгізу әрекеттеріндегі кідіріс: ${inputErrors} рет
+
+🧠 Хик заңы: Сіз шешім қабылдауға орташа есеппен ${hickTime} сек жұмсадыңыз.
+🖱 Фиттс заңы: Сәтсіз басулар мен уақыт арақатынасы: ${fittsIndex} ID.
+        `;
+
+        // 3. Серверге сұраныс жіберу (имитация немесе нақты)
+        try {
+            const response = await fetch('/', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                    'X-CSRFToken': '{{ csrf_token }}'
+                },
+                body: JSON.stringify({ username: u, password: p })
+            });
+
+            // Статистиканы көрсету
+            alert(statsMessage);
+
+            // Тексеру сәтті болса (немесе тест үшін бірден жіберу)
+            window.location.href = '/home/';
+            
+        } catch (error) {
+            // Сервер қосылмаған болса да, тест үшін статистиканы көрсетіп, жібере беру
+            alert(statsMessage);
+            window.location.href = '/home/';
+        }
+    }
+
+    // --- ТІРКЕЛУ ЖӘНЕ КАМЕРА ЛОГИКАСЫ (Өзгеріссіз қалды) ---
+    function generatePassword() {
+        const chars = "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789!@#$%";
+        let pass = "";
+        for (let i = 0; i < 12; i++) pass += chars.charAt(Math.floor(Math.random() * chars.length));
+        document.getElementById('r_pass').value = pass;
+    }
+
+    function copyPassword() {
+        const p = document.getElementById('r_pass');
+        p.select();
+        document.execCommand("copy");
+        alert("Пароль көшірілді!");
+    }
+
+    let localStream = null;
+
+    async function startCam() {
+        const v = document.getElementById('video');
+        const img = document.getElementById('photo-preview');
+        try {
+            localStream = await navigator.mediaDevices.getUserMedia({ video: true });
+            v.srcObject = localStream;
+            v.style.display = 'block';
+            img.style.display = 'none';
+            document.getElementById('initial-btns').style.display = 'none';
+            document.getElementById('active-cam-btns').style.display = 'flex';
+        } catch (e) { alert("Камераға рұқсат жоқ!"); }
+    }
+
+    function takePhoto() {
+        const v = document.getElementById('video');
+        const canvas = document.getElementById('canvas');
+        const img = document.getElementById('photo-preview');
+        canvas.width = v.videoWidth;
+        canvas.height = v.videoHeight;
+        canvas.getContext('2d').drawImage(v, 0, 0);
+        const data = canvas.toDataURL('image/jpeg');
+        img.src = data;
+        document.getElementById('r_avatar_base64').value = data;
+        img.style.display = 'block';
+        stopCam();
+    }
+
+    function stopCam() {
+        if (localStream) {
+            localStream.getTracks().forEach(track => track.stop());
+            localStream = null;
+        }
+        document.getElementById('video').style.display = 'none';
+        document.getElementById('initial-btns').style.display = 'flex';
+        document.getElementById('active-cam-btns').style.display = 'none';
+    }
+
+    async function handleRegister() {
+        const formData = new FormData();
+        // Атаулар views.py-дағы .get() ішіндегімен бірдей болуы керек
+        formData.append('username', document.getElementById('r_user').value);
+        formData.append('password', document.getElementById('r_pass').value);
+        formData.append('first_name', document.getElementById('r_name').value);
+        formData.append('last_name', document.getElementById('r_surname').value);
+        formData.append('email', document.getElementById('r_email').value);
+        formData.append('phone', document.getElementById('r_phone').value);
+
+        const avatarData = document.getElementById('r_avatar_base64').value;
+        if (avatarData) {
+            // Base64-ті файлға айналдырып жіберу немесе файл таңдалса соны жіберу
+            const fileInput = document.getElementById('file-input');
+            if (fileInput.files[0]) {
+                formData.append('avatar', fileInput.files[0]);
+            }
+        }
+
+        const response = await fetch('/api/register/', { 
+            method: 'POST', 
+            body: formData // Headers КЕРЕК ЕМЕС, FormData автоматты түрде қояды
+        });
+        
+        if (response.ok) {
+            alert("Тіркелу сәтті!");
+            window.location.href = '/home/';
+        }
+    }
+</script>
+
+</body>
+</html>

@@ -1,0 +1,440 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Каталог - MADLEN</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        /* РЕЖИМДЕР ЖӘНЕ АЙНЫМАЛЫЛАР */
+        :root {
+            --primary-pink: #ff4d8d;
+            --dark-bg: #1a1a1a;
+            
+            /* Жарық режим */
+            --bg-color: #ffffff;
+            --header-bg: #ffffff;
+            --text-main: #333333;
+            --card-bg: #ffffff;
+            --input-bg: #ffffff;
+            --input-border: #dddddd;
+            --fixed-cart-bg: #ffffff;
+        }
+
+        [data-theme="dark"] {
+            /* Қараңғы режим (Заманауи қою көк-қара реңктер) */
+            --bg-color: #0f172a;
+            --header-bg: #0f172a;
+            --text-main: #f1f5f9;
+            --card-bg: #1e293b;
+            --input-bg: #1e293b;
+            --input-border: #334155;
+            --fixed-cart-bg: #1e293b;
+        }
+
+        body, html { 
+            margin: 0; padding: 0; 
+            font-family: 'Segoe UI', sans-serif; 
+            background-color: var(--bg-color); 
+            color: var(--text-main);
+            transition: background-color 0.4s, color 0.4s;
+        }
+
+        /* НАВИГАЦИЯ */
+        header {
+            display: flex; justify-content: space-between; align-items: center;
+            padding: 15px 80px; background: var(--header-bg);
+            position: sticky; top: 0; z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+            transition: background 0.4s;
+        }
+
+        .logo {
+            color: var(--primary-pink); font-weight: bold; font-size: 26px;
+            text-decoration: none; display: flex; align-items: center; gap: 10px;
+        }
+
+        nav { display: flex; gap: 25px; align-items: center; }
+        nav a { text-decoration: none; color: var(--text-main); font-weight: 500; transition: 0.3s; }
+        nav a:hover { color: var(--primary-pink); }
+
+        #theme-toggle {
+            background: none; border: none; cursor: pointer;
+            color: var(--text-main); font-size: 20px; transition: 0.3s;
+        }
+
+        .fixed-cart {
+            position: fixed; top: 100px; right: 30px;
+            background-color: var(--fixed-cart-bg); 
+            padding: 12px 25px; border-radius: 30px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.15); z-index: 999;
+            text-decoration: none; color: var(--text-main); font-weight: bold;
+            display: flex; align-items: center; gap: 10px;
+            border: 1px solid rgba(255, 77, 141, 0.2);
+        }
+
+        /* ФИЛЬТР ЖӘНЕ ПОИСК */
+        .filter-container {
+            max-width: 1200px; margin: 30px auto; padding: 0 20px;
+            display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 20px;
+        }
+        .categories { display: flex; gap: 10px; flex-wrap: wrap; }
+        .cat-btn {
+            padding: 10px 20px; border: 1px solid var(--primary-pink); border-radius: 20px;
+            background: none; color: var(--primary-pink); cursor: pointer; font-weight: bold; transition: 0.3s;
+        }
+        .cat-btn.active, .cat-btn:hover { background: var(--primary-pink); color: white; }
+
+        .search-box { position: relative; width: 300px; }
+        .search-box input {
+            width: 100%; padding: 10px 15px 10px 40px; border-radius: 20px;
+            border: 1px solid var(--input-border); background: var(--input-bg);
+            color: var(--text-main); outline: none; box-sizing: border-box; transition: 0.3s;
+        }
+        .search-box i { position: absolute; left: 15px; top: 50%; transform: translateY(-50%); color: #888; }
+
+        /* КАТАЛОГ ГРИД */
+        .container { max-width: 1200px; margin: 0 auto 50px; padding: 0 20px; }
+        .catalog-grid {
+            display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 25px;
+        }
+        .product-card {
+            background-color: var(--card-bg); border-radius: 15px; overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05); transition: 0.3s;
+            border: 1px solid rgba(255, 77, 141, 0.1); display: flex; flex-direction: column;
+        }
+        .product-card:hover { transform: translateY(-5px); box-shadow: 0 8px 25px rgba(0,0,0,0.15); }
+        .product-img { width: 100%; height: 200px; object-fit: cover; }
+        .product-info { padding: 15px; text-align: center; flex-grow: 1; }
+        .product-info h3 { margin: 10px 0; color: var(--text-main); }
+        .price { color: var(--primary-pink); font-weight: bold; font-size: 20px; margin: 10px 0; }
+        .add-to-cart-btn {
+            background: var(--primary-pink); color: white; border: none;
+            padding: 12px; width: 100%; cursor: pointer; font-weight: bold; transition: 0.3s;
+        }
+        .add-to-cart-btn:hover { background: #e03d7a; }
+
+        /* ФУТЕР - БАСТАПҚЫ ҚАЛПЫНДА (ҚАРА) */
+        footer {
+            background: var(--dark-bg); color: #ccc;
+            padding: 80px 80px 30px; margin-top: 100px;
+        }
+        .footer-grid {
+            display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 50px; max-width: 1200px; margin: 0 auto;
+        }
+        .footer-section h3 { color: var(--primary-pink); margin-bottom: 25px; font-size: 22px; }
+        .footer-section p { line-height: 1.8; font-size: 15px; }
+        .footer-links { list-style: none; padding: 0; }
+        .footer-links li { margin-bottom: 15px; }
+        .footer-links a { color: #ccc; text-decoration: none; transition: 0.3s; }
+        .footer-links a:hover { color: var(--primary-pink); padding-left: 10px; }
+        
+        .socials { display: flex; gap: 15px; margin-top: 25px; }
+        .socials a {
+            width: 40px; height: 40px; background: #333;
+            color: white; border-radius: 50%;
+            display: flex; align-items: center; justify-content: center;
+            text-decoration: none; transition: 0.3s;
+        }
+        .socials a:hover { background: var(--primary-pink); transform: rotate(360deg); }
+
+        .footer-bottom {
+            text-align: center; margin-top: 60px; padding-top: 25px;
+            border-top: 1px solid #333; font-size: 14px; opacity: 0.6;
+        }
+
+        /* Хабарламалар контейнері */
+        #chat-messages {
+            display: flex;
+            flex-direction: column;
+            padding: 15px;
+            gap: 10px;
+        }
+
+        /* Хабарлама жолдары */
+        .msg-row {
+            display: flex;
+            width: 100%;
+            margin-bottom: 5px;
+        }
+
+        /* Пайдаланушы жолы (оңға ығыстыру) */
+        .user-row {
+            justify-content: flex-end;
+        }
+
+        /* Бот жолы (солға ығыстыру) */
+        .bot-row {
+            justify-content: flex-start;
+        }
+
+        /* Хабарлама көпіршіктері (bubbles) */
+        .msg-bubble {
+            max-width: 80%;
+            padding: 10px 15px;
+            font-size: 14px;
+            line-height: 1.4;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+
+        /* ПАЙДАЛАНУШЫ СТИЛІ (Қызғылт, оң жақ) */
+        .user-msg {
+            background: var(--primary-pink);
+            color: white;
+            border-radius: 18px 18px 0 18px;
+        }
+
+        /* БОТ СТИЛІ (Dark mode-қа бейімделген, сол жақ) */
+        .bot-msg {
+            background: var(--light-gray); /* Dark mode-та автоматты түрде өзгереді */
+            color: var(--text-main);       /* Dark mode-та ақ болады */
+            border-radius: 18px 18px 18px 0;
+            border: 1px solid rgba(0,0,0,0.05);
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <a href="/home/" class="logo"><i class="fa-solid fa-cake-candles"></i> MADLEN</a>
+        <nav>
+            <a href="/home/">Басты бет</a>
+            <a href="/about/">Біз туралы</a>
+            <a href="/catalog/">Каталог</a>
+            <a href="/orders/">Себет</a>
+            <a href="/contacts/">Байланыс</a>
+            <a href="/profile/">Профиль</a>
+            <a href="/logout/" style="color: red;">Шығу</a>
+            <button id="theme-toggle"><i class="fa-solid fa-moon"></i></button>
+        </nav>
+    </header>
+
+    <a href="/orders/" class="fixed-cart">
+        <i class="fa-solid fa-cart-shopping" style="color: var(--primary-pink);"></i> 
+        Себет: <span id="cart-count">0</span>
+    </a>
+
+    <div class="filter-container">
+        <div class="categories">
+            <button class="cat-btn active" onclick="filterCategory('all', this)">Барлығы</button>
+            <button class="cat-btn" onclick="filterCategory('торты', this)">Торттар</button>
+            <button class="cat-btn" onclick="filterCategory('пирожные', this)">Пирожноелар</button>
+            <button class="cat-btn" onclick="filterCategory('десерты', this)">Десерттер</button>
+        </div>
+        <div class="search-box">
+            <i class="fa fa-search"></i>
+            <input type="text" id="searchInput" placeholder="Іздеу..." onkeyup="searchProduct()">
+        </div>
+    </div>
+
+    <div class="container">
+        <div class="catalog-grid" id="catalogGrid"></div>
+    </div>
+
+    <footer>
+        <div class="footer-grid">
+            <div class="footer-section">
+                <h3>MADLEN</h3>
+                <p>Біз 2010 жылдан бері Алматы қаласының тұрғындарына ең тәтті сәттерді сыйлап келеміз. Тек табиғи өнімдер мен шексіз махаббат!</p>
+                <div class="socials">
+                    <a href="#"><i class="fa-brands fa-instagram"></i></a>
+                    <a href="#"><i class="fa-brands fa-facebook-f"></i></a>
+                    <a href="#"><i class="fa-brands fa-whatsapp"></i></a>
+                </div>
+            </div>
+            
+            <div class="footer-section">
+                <h3>Сілтемелер</h3>
+                <ul class="footer-links">
+                    <li><a href="/home/">Басты бет</a></li>
+                    <li><a href="/catalog/">Каталог</a></li>
+                    <li><a href="/about/">Біз туралы</a></li>
+                    <li><a href="/contacts/">Байланыс</a></li>
+                </ul>
+            </div>
+            
+            <div class="footer-section">
+                <h3>Байланыс</h3>
+                <p><i class="fa-solid fa-location-dot" style="margin-right:10px;"></i> Алматы қ., Абая 150</p>
+                <p><i class="fa-solid fa-phone" style="margin-right:10px;"></i> +7 777 123 45 67</p>
+                <p><i class="fa-solid fa-envelope" style="margin-right:10px;"></i> info@madlen.kz</p>
+            </div>
+        </div>
+        
+        <div class="footer-bottom">
+            &copy; 2026 MADLEN Кондитерлік үйі. Барлық құқықтар қорғалған.
+        </div>
+    </footer>
+
+
+    <div id="chat-widget-container">
+        <div id="chat-window" style="display: none; position: fixed; bottom: 100px; left: 30px; width: 350px; height: 450px; background: var(--card-bg); border: 2px solid var(--primary-pink); border-radius: 15px; flex-direction: column; box-shadow: 0 10px 25px rgba(0,0,0,0.2); z-index: 2000; overflow: hidden;">
+            <div style="background: var(--primary-pink); color: white; padding: 15px; display: flex; justify-content: space-between; align-items: center;">
+                <strong style="color: white;">MADLEN AI Көмекші</strong>
+                <i class="fa-solid fa-xmark" onclick="toggleChat()" style="cursor: pointer;"></i>
+            </div>
+            <div id="chat-messages" style="flex: 1; padding: 15px; overflow-y: auto; display: flex; flex-direction: column; gap: 10px; font-size: 14px; background: var(--bg-color);">
+                <div style="background: var(--light-gray); padding: 8px 12px; border-radius: 10px; align-self: flex-start; color: var(--text-main);">
+                    Сәлем! Мен MADLEN AI-мын. Сізге қандай тәтті таңдауға көмектесе аламын?
+                </div>
+            </div>
+            <div style="padding: 10px; border-top: 1px solid rgba(0,0,0,0.1); display: flex; gap: 5px; align-items: center; background: var(--card-bg);">
+                <button id="voice-btn" onclick="startVoiceRecognition()" style="background: none; border: none; color: var(--primary-pink); font-size: 18px; cursor: pointer;">
+                    <i class="fa-solid fa-microphone"></i>
+                </button>
+                <input type="text" id="chat-input" placeholder="Сұрақ қойыңыз..." style="flex: 1; border: 1px solid #ddd; border-radius: 20px; padding: 8px 15px; outline: none; background: var(--input-bg); color: var(--text-main);">
+                <button onclick="sendChatMessage()" style="background: var(--primary-pink); color: white; border: none; width: 35px; height: 35px; border-radius: 50%; cursor: pointer;">
+                    <i class="fa-solid fa-paper-plane"></i>
+                </button>
+            </div>
+        </div>
+        <div id="chat-button" onclick="toggleChat()" style="position: fixed; bottom: 30px; left: 30px; background: var(--primary-pink); color: white; width: 60px; height: 60px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 24px; cursor: pointer; box-shadow: 0 5px 15px rgba(0,0,0,0.3); z-index: 2000;">
+            <i class="fa-solid fa-robot"></i>
+        </div>
+    </div>
+
+    <script>
+        // Деректер мен негізгі функциялар сол қалпында қалады
+        const products = [
+            { id: 1, name: "Шоколадты люкс", cat: "торты", price: 8500, img: "https://images.unsplash.com/photo-1578985545062-69928b1d9587" },
+            { id: 2, name: "Құлпынайлы себет", cat: "пирожные", price: 4500, img: "https://images.unsplash.com/photo-1563729784474-d77dbb933a9e" },
+            { id: 3, name: "Лимонды чизкейк", cat: "десерты", price: 5200, img: "https://art-lunch.ru/content/uploads/2020/06/lemon-cheesecake-001.jpg" },
+            { id: 4, name: "Макарон жиынтығы", cat: "десерты", price: 3800, img: "https://annatomilchik.ru/wp-content/uploads/2023/01/makarons-annatomilchikru-1.jpg" },
+            { id: 5, name: "Үй Медовигі", cat: "торты", price: 6000, img: "https://prostokvashino.ru/upload/resize_cache/iblock/dfb/800_800_0/dfb3b01ac04a66f0c36405b71bf32507.jpg" },
+            { id: 6, name: "Тирамису классик", cat: "десерты", price: 4200, img: "https://fissman.ru/upload/dev2fun.imagecompress/webp/resize_cache/iblock/c50/1ngpnjrgffyptj6ilzlkyo1nevzqa7tk/800_800_1/tiramisu.webp" },
+            { id: 7, name: "Қызыл барқыт", cat: "торты", price: 7800, img: "https://www.russianfood.com/dycontent/images_upl/314/big_313572.jpg" },
+            { id: 8, name: "Эклер ванильді", cat: "пирожные", price: 1200, img: "https://fermaeda.ru/image/cache/catalog/menu/362fbc18fea09ee3e18ba3e16424eed7-1000x1000.jpg" },
+            { id: 9, name: "Фруктовый рай", cat: "торты", price: 7200, img: "https://images.unsplash.com/photo-1535141192574-5d4897c12636" },
+            { id: 10, name: "Брауни жаңғақпен", cat: "десерты", price: 1500, img: "https://s1.eda.ru/StaticContent/Photos/Upscaled/120131111615/180226214611/p_O.jpg" },
+            { id: 11, name: "Карамельді Наполеон", cat: "торты", price: 6500, img: "https://img.pravda.ru/image/preview/article/0/2/3/2336023_five.jpeg" },
+            { id: 12, name: "Павлова десерті", cat: "десерты", price: 2800, img: "https://onetable.ru/wp-content/uploads/2022/07/desert-anna-pavlova-foto-1.jpg" },
+            { id: 13, name: "Пирожное 'Картошка'", cat: "пирожные", price: 900, img: "https://img.iamcook.ru/2023/upl/recipes/zen/u-eb3aeb07a7261d4e23a46582953267c3.jpg" },
+            { id: 14, name: "Балмұздақ торт", cat: "торты", price: 9200, img: "https://s3.outsource.store/severmetropol/pictures/3635.jpg?refresh=638878462975100000" },
+            { id: 15, name: "Профитроли", cat: "пирожные", price: 3200, img: "https://kulinarnia.ru/wp-content/uploads/2014/10/profitroli-recept1.jpg" },
+            { id: 16, name: "Жанғақты рулет", cat: "торты", price: 5500, img: "https://lefood.menu/wp-content/uploads/w_images/2023/09/recept-84540-1240x827.jpg" },
+            { id: 17, name: "Манго-маракуйя мусс", cat: "десерты", price: 3500, img: "https://static.insales-cdn.com/images/products/1/1203/556147891/DSC_9249-Edit.jpg" },
+            { id: 18, name: "Мини-панкейктер", cat: "пирожные", price: 2200, img: "https://zira.uz/wp-content/uploads/2020/06/mini-pankei--ki.jpg" },
+            { id: 19, name: "Классикалық капкейк", cat: "пирожные", price: 1100, img: "https://content3.flowwow-images.com/data/blog/65/65c9bad4251c8.jpg" },
+            { id: 20, name: "Сан-Себастьян", cat: "торты", price: 6800, img: "https://myfitkit.ru/upload/resize_cache/webp/resize_cache/iblock/6d2/zq70pwlvg22mrppje4jtld5ai4j8nxjh/2560_500_1/FIT04947.webp" },
+        ];
+
+        function renderProducts(data) {
+            const grid = document.getElementById('catalogGrid');
+            grid.innerHTML = data.map(p => `
+                <div class="product-card">
+                    <img src="${p.img}" class="product-img" alt="${p.name}">
+                    <div class="product-info">
+                        <h3>${p.name}</h3>
+                        <div class="price">${p.price} ₸</div>
+                    </div>
+                    <button class="add-to-cart-btn" onclick="addToCart('${p.name}', ${p.price})">Себетке қосу</button>
+                </div>
+            `).join('');
+        }
+
+        function filterCategory(cat, btn) {
+            document.querySelectorAll('.cat-btn').forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+            cat === 'all' ? renderProducts(products) : renderProducts(products.filter(p => p.cat === cat));
+        }
+
+        function searchProduct() {
+            const query = document.getElementById('searchInput').value.toLowerCase();
+            renderProducts(products.filter(p => p.name.toLowerCase().includes(query)));
+        }
+
+        function addToCart(name, price) {
+            let cart = JSON.parse(localStorage.getItem('cart')) || [];
+            cart.push({ name, price });
+            localStorage.setItem('cart', JSON.stringify(cart));
+            document.getElementById('cart-count').innerText = cart.length;
+            alert(name + " себетке қосылды!");
+        }
+
+        // РЕЖИМДІ БАСҚАРУ
+        const themeToggle = document.getElementById('theme-toggle');
+        function applyTheme(theme) {
+            document.documentElement.setAttribute('data-theme', theme);
+            localStorage.setItem('theme', theme);
+            themeToggle.innerHTML = theme === 'dark' ? '<i class="fa-solid fa-sun"></i>' : '<i class="fa-solid fa-moon"></i>';
+        }
+
+        themeToggle.addEventListener('click', () => {
+            const current = document.documentElement.getAttribute('data-theme');
+            applyTheme(current === 'dark' ? 'light' : 'dark');
+        });
+
+        window.onload = () => {
+            applyTheme(localStorage.getItem('theme') || 'light');
+            renderProducts(products);
+            document.getElementById('cart-count').innerText = (JSON.parse(localStorage.getItem('cart')) || []).length;
+        };
+
+        // 1. Чатты ашу/жабу
+        function toggleChat() {
+            const win = document.getElementById('chat-window');
+            win.style.display = win.style.display === 'none' ? 'flex' : 'none';
+        }
+
+        // Дауыстық енгізу (Speech-to-Text)
+        function startVoiceRecognition() {
+            const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+            if (!SpeechRecognition) return alert("Браузеріңіз дауысты тануды қолдамайды.");
+            
+            const recognition = new SpeechRecognition();
+            recognition.lang = 'kk-KZ';
+            const btn = document.getElementById('voice-btn');
+
+            recognition.onstart = () => btn.style.color = "red";
+            recognition.onresult = (event) => document.getElementById('chat-input').value = event.results[0][0].transcript;
+            recognition.onend = () => {
+                btn.style.color = "var(--primary-pink)";
+                setTimeout(() => sendChatMessage(), 500); // Сөйлеп болған соң автоматты жіберу
+            };
+            recognition.start();
+        }
+
+        async function sendChatMessage() {
+            const input = document.getElementById('chat-input');
+            const msgContainer = document.getElementById('chat-messages');
+            const text = input.value.trim();
+            if (!text) return;
+
+            // 1. Пайдаланушы хабарламасы (ОҢ ЖАҚТА)
+            msgContainer.innerHTML += `
+                <div class="msg-row user-row">
+                    <div class="msg-bubble user-msg">${text}</div>
+                </div>
+            `;
+            input.value = '';
+            msgContainer.scrollTop = msgContainer.scrollHeight;
+
+            try {
+                const response = await fetch('/api/chat/', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json', 'X-CSRFToken': '{{ csrf_token }}' },
+                    body: JSON.stringify({ message: text })
+                });
+                const data = await response.json();
+
+                // 2. Бот жауабы (СОЛ ЖАҚТА)
+                setTimeout(() => {
+                    msgContainer.innerHTML += `
+                        <div class="msg-row bot-row">
+                            <div class="msg-bubble bot-msg">${data.reply}</div>
+                        </div>
+                    `;
+                    msgContainer.scrollTop = msgContainer.scrollHeight;
+                }, 400);
+
+            } catch (e) { console.error(e); }
+        }
+
+        // Enter басу арқылы жіберу
+        document.getElementById('chat-input').addEventListener('keypress', (e) => {
+            if (e.key === 'Enter') sendChatMessage();
+        });
+    </script>
+</body>
+</html>
